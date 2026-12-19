@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d13"><title>NECROMANCY — Administração</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="page admin-panel">
+  <p class="kicker">ÁREA RESTRITA</p><h1>NECROMANCY</h1><p class="sub">BLOOD • MAGIC • ETERNITY</p>
+  <section class="letter">
+    <div class="letter-inner">
+      <div id="login-area">
+        <h2>PAINEL ADMINISTRATIVO</h2>
+        <p style="text-align:center">Entre com sua conta administrativa para consultar os aventureiros registrados.</p>
+        <form id="login-form">
+          <label for="email">E-mail administrativo</label><input id="email" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com">
+          <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+          <button type="submit" style="width:100%;margin-top:18px">ENTRAR NO PAINEL</button>
+        </form><div id="login-message" class="message" role="status"></div>
+      </div>
+      <div id="dashboard" hidden>
+        <div class="admin-top"><div><h2 style="text-align:left;margin:0">REGISTROS</h2><p style="margin:5px 0 0;color:#b9aabd">Respostas dos aventureiros</p></div><button id="logout">SAIR</button></div>
+        <div class="stats">
+          <div class="stat"><strong id="total">0</strong><span>CADASTROS</span></div>
+          <div class="stat"><strong id="yes">0</strong><span>ACEITARAM</span></div>
+          <div class="stat"><strong id="no">0</strong><span>RECUSARAM</span></div>
+        </div>
+        <div class="admin-tools"><input id="filter" placeholder="Pesquisar nickname..."><button id="refresh">ATUALIZAR</button></div>
+        <div class="table-wrap"><table><thead><tr><th>NICKNAME</th><th>VOTAÇÃO</th><th>DATA</th></tr></thead><tbody id="entries"><tr><td colspan="3">Carregando...</td></tr></tbody></table></div>
+        <div id="dashboard-message" class="message"></div>
+      </div>
+    </div>
+  </section>
+  <a class="admin-entry" href="index.html">Voltar ao convite</a>
+  <footer>NECROMANCY · Acesso reservado</footer>
+</main><script type="module" src="admin.js"></script></body></html>

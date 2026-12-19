@@ -1,0 +1,53 @@
+NECROMANCY — VERSÃO COM O VISUAL DO SITE ORIGINAL
+=================================================
+
+Esta versão mantém a identidade visual observada no site publicado:
+fundo preto/roxo, título luminoso, envelope selado, botão invisível sobre
+o selo e carta com moldura roxa. O arquivo envelope.svg é uma ilustração
+vetorial recriada para esta versão, no mesmo estilo geral.
+
+ARQUIVOS
+- index.html: tela do envelope + carta + nick + SIM/NÃO.
+- envelope.svg: arte do envelope.
+- style.css: visual do site e do painel.
+- app.js: abertura da carta e envio do cadastro.
+- admin.html: painel privado.
+- admin.js: autenticação e lista de votos.
+- firebase-config.js: configuração do Firebase.
+- firestore.rules: regras de segurança do banco.
+
+ANTES DE PUBLICAR
+O sistema depende do Firebase. Sem conectar o Firebase, a carta aparece,
+mas os votos não são armazenados.
+
+1) Crie um projeto em https://console.firebase.google.com/
+2) Adicione um aplicativo Web e copie a configuração exibida.
+3) Cole os valores no arquivo firebase-config.js.
+4) Crie o Firestore Database em modo de produção.
+5) Abra a aba Regras e publique o conteúdo de firestore.rules.
+6) Troque COLOQUE_SEU_EMAIL_ADMIN_AQUI pelo e-mail que será administrador.
+7) Em Authentication > Sign-in method, ative E-mail/senha.
+8) Em Authentication > Users, crie o usuário administrativo com o mesmo e-mail
+   que você colocou nas regras. Verifique o e-mail da conta.
+9) Envie os arquivos do pacote para a raiz do repositório GitHub.
+10) Aguarde o GitHub Pages publicar. Abra /admin.html para entrar no painel.
+
+PUBLICAÇÃO NO GITHUB
+No repositório necromancy-site, substitua o index.html antigo e envie também:
+admin.html, admin.js, app.js, style.css, envelope.svg, firebase-config.js.
+O arquivo firestore.rules serve para copiar as regras no console Firebase;
+ele não configura o banco automaticamente.
+
+LINKS
+Convite: https://dianlucca14-create.github.io/necromancy-site/
+Painel:  https://dianlucca14-create.github.io/necromancy-site/admin.html
+
+SEGURANÇA E LIMITAÇÕES
+- Nunca compartilhe sua senha administrativa.
+- Não coloque senhas no código.
+- Os visitantes podem criar registros, mas não podem ler a lista de votos.
+- Apenas o e-mail verificado definido nas regras pode ler os registros.
+- Esta versão não verifica se o nickname realmente pertence ao jogador e não
+  bloqueia totalmente cadastros repetidos. Isso pode ser adicionado depois
+  com uma verificação segura no servidor.
+- Revise os limites e custos do plano Firebase escolhido antes de ampliar o uso.

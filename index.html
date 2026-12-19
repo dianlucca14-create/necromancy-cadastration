@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d13">
+<title>NECROMANCY — Convite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <section id="home">
+    <p class="kicker">Uma mensagem selada aguarda por você</p>
+    <h1>NECROMANCY</h1>
+    <p class="sub">BLOOD • MAGIC • ETERNITY</p>
+    <div class="envelope-wrap">
+      <img class="envelope" src="envelope.svg" alt="Envelope antigo roxo com selo mágico">
+      <button class="seal-button" id="open-letter" aria-label="Abrir a carta"></button>
+    </div>
+    <p class="hint">Clique no selo para abrir a mensagem</p>
+  </section>
+
+  <section id="letter-view" class="hidden">
+    <article class="letter">
+      <div class="letter-inner">
+        <h2>𖤐 CONVITE ESPECIAL — NECROMANCY 𖤐</h2>
+        <p>Saudações, aventureiro!</p>
+        <p>Temos o prazer de convidá-lo para fazer parte de um mundo onde a magia, o mistério e a escuridão caminham lado a lado.</p>
+        <p><strong>NECROMANCY</strong> é um RPG inspirado na estética Dark Fantasy, ambientado em um universo vasto, repleto de fantasia, criaturas extraordinárias e segredos há muito esquecidos.</p>
+        <p>Ao lado de seus aliados, você poderá explorar ruínas ancestrais, descobrir civilizações perdidas, enfrentar criaturas misteriosas, conquistar territórios e evoluir ao longo de uma jornada repleta de desafios.</p>
+        <p>Cada descoberta poderá revelar um novo segredo. Cada escolha poderá mudar seu destino.</p>
+        <p>Você está preparado para atravessar os portões de NECROMANCY e escrever sua própria história neste mundo de magia, mistério e eternidade?</p>
+        <p class="tagline">𖤐 BLOOD • MAGIC • ETERNITY 𖤐</p>
+
+        <div class="vote-area">
+          <div class="divider"></div>
+          <h3>REGISTRO DO AVENTUREIRO</h3>
+          <form id="registration-form">
+            <label for="nickname">Seu nick do Minecraft</label>
+            <input id="nickname" name="nickname" minlength="3" maxlength="16"
+              pattern="[A-Za-z0-9_]{3,16}" autocomplete="off"
+              placeholder="Digite seu nickname" required>
+            <p class="small-hint">Digite seu nick e escolha uma das opções abaixo.</p>
+            <h3 class="vote-question">VOCÊ ACEITA O CONVITE?</h3>
+            <div class="vote-buttons">
+              <button class="vote-button accept" type="submit" name="vote" value="SIM">𖤐 SIM, EU ACEITO</button>
+              <button class="vote-button decline" type="submit" name="vote" value="NÃO">NÃO, DESTA VEZ</button>
+            </div>
+          </form>
+          <div id="result" class="result" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </article>
+    <button class="back" id="back-home" type="button">Voltar ao envelope</button>
+  </section>
+  <footer>NECROMANCY · Blood • Magic • Eternity</footer>
+  <a class="admin-entry" href="admin.html">Acesso administrativo</a>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

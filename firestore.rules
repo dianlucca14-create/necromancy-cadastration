@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "COLOQUE_SEU_EMAIL_ADMIN_AQUI"
+        && request.auth.token.email_verified == true;
+    }
+    match /cadastros/{cadastroId} {
+      allow create: if
+        request.resource.data.keys().hasOnly(['nickname', 'vote', 'createdAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.matches('^[A-Za-z0-9_]{3,16}$')
+        && request.resource.data.vote in ['SIM', 'NÃO']
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}
